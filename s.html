@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>hisab statement</title>
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="doc">
+  <a class="brand" href="./"><img class="logo" src="icon.png" alt="" width="40" height="40">hisab</a>
+  <div id="out"><p class="muted">…</p></div>
+  <footer>
+    <div><b>hisab</b><div class="small" id="ft1">Keep your khata on your phone.</div></div>
+    <a href="https://play.google.com/store/apps/details?id=com.hisab.ledger" id="ft2">Get hisab on Google Play</a>
+  </footer>
+</main>
+<script>
+// The statement is inside the part of the address after '#'. Browsers never send that part to this website.
+const L = {
+  en:{t:'Account statement',from:'From',for:'For',asof:'As of {d}',owes:'{a} owes {b}',settled:'All settled',date:'Date',gave:'Given to {n}',got:'Received from {n}',bal:'Balance',note:'Note',due:'Next due date: {d} ({c})',more:'{k} older entries are not shown.',copy:'This is a copy sent by {f} on {d}. It does not change after it was sent.',bad:'This link is broken or incomplete. Ask the sender for a new link.',old:'Please open this link in an up-to-date browser such as Chrome.',sender:'the sender',ft1:'Keep your khata on your phone.',ft2:'Get hisab on Google Play'},
+  ur:{t:'حساب کا گوشوارہ',from:'بھیجنے والا',for:'برائے',asof:'{d} تک',owes:'{a} نے {b} کو دینے ہیں',settled:'حساب برابر ہے',date:'تاریخ',gave:'{n} کو دیے',got:'{n} سے ملے',bal:'بقایا',note:'نوٹ',due:'اگلی تاریخ: {d} ({c})',more:'{k} پرانے اندراج یہاں نہیں دکھائے گئے۔',copy:'یہ {f} کی بھیجی ہوئی کاپی ہے ({d})۔ بھیجنے کے بعد یہ نہیں بدلتی۔',bad:'یہ لنک ٹوٹا ہوا یا نامکمل ہے۔ بھیجنے والے سے نیا لنک مانگیں۔',old:'یہ لنک Chrome جیسے نئے براؤزر میں کھولیں۔',sender:'بھیجنے والا',ft1:'اپنا کھاتہ اپنے فون میں رکھیں۔',ft2:'Google Play سے hisab لیں'},
+  hi:{t:'हिसाब का स्टेटमेंट',from:'भेजने वाला',for:'के लिए',asof:'{d} तक',owes:'{a} को {b} को देने हैं',settled:'हिसाब बराबर है',date:'तारीख़',gave:'{n} को दिए',got:'{n} से मिले',bal:'बकाया',note:'नोट',due:'अगली तारीख़: {d} ({c})',more:'{k} पुरानी एंट्री यहाँ नहीं दिखाई गईं।',copy:'यह {f} की भेजी हुई कॉपी है ({d})। भेजने के बाद यह नहीं बदलती।',bad:'यह लिंक टूटा या अधूरा है। भेजने वाले से नया लिंक माँगें।',old:'यह लिंक Chrome जैसे नए ब्राउज़र में खोलें।',sender:'भेजने वाला',ft1:'अपना खाता अपने फ़ोन में रखें।',ft2:'Google Play से hisab लें'},
+  ps:{t:'د حساب صورتحساب',from:'لېږونکی',for:'لپاره',asof:'تر {d}',owes:'{a} باید {b} ته ورکړي',settled:'حساب برابر دی',date:'نیټه',gave:'{n} ته ورکړل شوي',got:'له {n} ترلاسه شوي',bal:'پاتې',note:'یادښت',due:'راتلونکې نیټه: {d} ({c})',more:'{k} زاړه ثبتونه نه دي ښودل شوي.',copy:'دا د {f} لېږل شوې کاپي ده ({d}). له لېږلو وروسته نه بدلېږي.',bad:'دا لینک مات یا نیمګړی دی. له لېږونکي نوی لینک وغواړئ.',old:'دا لینک په نوي براوزر لکه Chrome کې پرانیزئ.',sender:'لېږونکی',ft1:'خپل کھاته په خپل تلیفون کې وساتئ.',ft2:'له Google Play څخه hisab واخلئ'},
+  ar:{t:'كشف حساب',from:'من',for:'إلى',asof:'حتى {d}',owes:'على {a} لـ {b}',settled:'الحساب مُسوّى',date:'التاريخ',gave:'أُعطي لـ {n}',got:'استُلم من {n}',bal:'الرصيد',note:'ملاحظة',due:'تاريخ الاستحقاق القادم: {d} ({c})',more:'لم تُعرض {k} قيود أقدم.',copy:'هذه نسخة أرسلها {f} بتاريخ {d}. لا تتغير بعد إرسالها.',bad:'هذا الرابط تالف أو ناقص. اطلب رابطًا جديدًا من المرسل.',old:'افتح هذا الرابط في متصفح حديث مثل Chrome.',sender:'المرسل',ft1:'احتفظ بدفترك على هاتفك.',ft2:'احصل على hisab من Google Play'}
+};
+const RTL = {ur:1, ps:1, ar:1};
+const fill = (s, v) => s.replace(/\{(\w+)\}/g, (_, k) => v[k] ?? '');
+function el(tag, text, cls) { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; }
+
+async function decode(h) {
+  let b = h.replace(/-/g, '+').replace(/_/g, '/');
+  while (b.length % 4) b += '=';
+  const bytes = Uint8Array.from(atob(b), c => c.charCodeAt(0));
+  const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+  return JSON.parse(await new Response(stream).text());
+}
+
+function render(d, out) {
+  const s = L[d.l] || L.en;
+  document.documentElement.lang = L[d.l] ? d.l : 'en';
+  document.documentElement.dir = RTL[d.l] ? 'rtl' : 'ltr';
+  document.getElementById('ft1').textContent = s.ft1;
+  document.getElementById('ft2').textContent = s.ft2;
+  const from = (d.f || '').trim() || s.sender;
+  out.replaceChildren();
+  out.append(el('h1', s.t));
+  const who = el('p', null, 'muted');
+  who.append(el('b', d.n), document.createTextNode(' · ' + fill(s.asof, {d: d.at}) + ' · ' + s.from + ': '), el('b', from));
+  out.append(who);
+
+  const bal = el('div', null, 'bal');
+  if (!d.b || !d.b.length) bal.append(el('div', s.settled));
+  for (const [cur, amt, sign] of (d.b || [])) {
+    const box = el('div', null, sign > 0 ? '' : 'owe');
+    box.append(el('span', sign > 0 ? fill(s.owes, {a: d.n, b: from}) : fill(s.owes, {a: from, b: d.n}), 'small'));
+    box.append(el('b', amt + ' ' + cur));
+    bal.append(box);
+  }
+  out.append(bal);
+  if (d.d) out.append(el('p', fill(s.due, {d: d.d[0], c: d.d[1]}), 'muted small'));
+
+  const card = el('div', null, 'card');
+  const table = el('table');
+  const head = el('tr');
+  for (const h of [s.date, fill(s.gave, {n: d.n}), fill(s.got, {n: d.n}), s.bal]) head.append(el('th', h));
+  table.append(head);
+  for (const [date, kind, amt, cur, after, note] of (d.e || []).slice().reverse()) {
+    const tr = el('tr');
+    const dc = el('td'); dc.append(document.createTextNode(date.replace(/-/g, '\u2011'))); if (note) { dc.append(el('br')); dc.append(el('span', note, 'muted small')); }
+    tr.append(dc);
+    tr.append(el('td', kind === 'g' ? amt + ' ' + cur : '', 'num g'));
+    tr.append(el('td', kind === 'r' ? amt + ' ' + cur : '', 'num r'));
+    tr.append(el('td', after + ' ' + cur, 'num'));
+    table.append(tr);
+  }
+  card.append(table);
+  out.append(card);
+  if (d.more) out.append(el('p', fill(s.more, {k: d.more}), 'muted small'));
+  out.append(el('p', fill(s.copy, {f: from, d: d.at}), 'warn small'));
+}
+
+(async () => {
+  const out = document.getElementById('out');
+  const h = location.hash.slice(1);
+  if (!('DecompressionStream' in window)) { out.replaceChildren(el('p', L.en.old, 'warn')); return; }
+  try {
+    if (!h) throw new Error('empty');
+    render(await decode(h), out);
+  } catch (e) {
+    out.replaceChildren(el('p', L.en.bad, 'warn'));
+  }
+})();
+</script>
+</body>
+</html>

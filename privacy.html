@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>hisab privacy policy</title>
+<meta name="description" content="How hisab handles your data.">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="doc">
+  <header>
+    <a class="brand" href="./"><img class="logo" src="icon.png" alt="" width="40" height="40">hisab</a>
+    <nav><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="delete-account.html">Delete account</a></nav>
+  </header>
+  <h1>Privacy policy</h1>
+  <p class="muted small">Last updated: 23 December 2026. Applies to the hisab Android app, version 1.1 and later.</p>
+
+  <h2>The short version</h2>
+  <ul>
+    <li>Your ledger is stored on your phone.</li>
+    <li>If you sign in (with Google or with your email), a copy of your ledger is backed up online in your account so you can get it back on a new phone.</li>
+    <li>Photos of notebook pages stay on your phone. They are never uploaded.</li>
+    <li>No ads. No selling of data. No tracking or analytics tools.</li>
+    <li>You can delete your account and online backup at any time.</li>
+  </ul>
+
+  <h2>What hisab stores on your phone</h2>
+  <p>The people you add (name, and phone number if you enter one), the amounts you record, dates, notes, due dates, notebook page photos, and your settings. This stays on your phone unless you sign in (see Backup). Android's own cloud backup is turned off for hisab.</p>
+
+  <h2>Account (optional)</h2>
+  <p>Sign-in uses Google Firebase Authentication. You can use hisab without an account by choosing "Skip for now".</p>
+  <ul>
+    <li><b>Continue with Google:</b> we receive your name, email address and a Google account ID.</li>
+    <li><b>Email and password:</b> we receive your email address. Your password is handled by Firebase and stored only in scrambled (hashed) form; we never see it. We use your email to confirm your account and to send a password reset link when you ask for one.</li>
+  </ul>
+
+  <h2>Backup (only when signed in)</h2>
+  <p>When you are signed in, hisab saves a copy of your ledger (people, entries, due dates, page names and settings, but not photos) to Google Cloud Firestore under your account. Only your signed-in account can read it from the app. It is encrypted in transit and stored on Google's servers; as the app's operator we could technically access it, but we do not look at it, share it or sell it. It is used only to restore your ledger.</p>
+
+  <h2>Information about other people</h2>
+  <p>hisab lets you record money you give and get with other people. You are responsible for having a fair reason to keep those records, and for the messages you send them. Contacts are picked with your phone's own contact picker; hisab cannot read your contact list.</p>
+
+  <h2>Sharing</h2>
+  <ul>
+    <li><b>PDF statements and reminder messages</b> are shared only when you tap Share, WhatsApp or SMS.</li>
+    <li><b>Balance links</b> contain the statement inside the link itself, in the part after "#". Browsers do not send that part to our website, so the data goes only to the people who have the link. Anyone with the link can see those entries, so send it only to the right person.</li>
+  </ul>
+
+  <h2>Permissions</h2>
+  <p>Camera (to photograph notebook pages), notifications (due-date reminders and a weekly summary), internet (sign-in and backup), fingerprint/face (app lock, if you turn it on). hisab does not ask for contacts, location, SMS or call-log permissions.</p>
+
+  <h2>How long we keep data</h2>
+  <p>Your online backup and account stay until you delete your account or ask us to delete it. Contacts you delete in the app are removed for good after 30 days.</p>
+
+  <h2>Delete your data</h2>
+  <p>In the app: Settings → Account → Delete account. Email accounts confirm their password first. This deletes your online backup and your account. Without the app: see <a href="delete-account.html">Delete your account</a>.</p>
+
+  <h2>Your rights</h2>
+  <p>Wherever you live, including India (DPDP Act), Saudi Arabia (PDPL) and Pakistan, you can:</p>
+  <ul>
+    <li><b>See and correct</b> your data: everything you record is visible in the app. To fix an entry, add a correction; the history stays visible.</li>
+    <li><b>Export</b> your ledger: Settings → Export to Excel (CSV).</li>
+    <li><b>Delete</b> your account and online backup: in the app or on the <a href="delete-account.html">Delete your account</a> page.</li>
+    <li><b>Withdraw consent</b>: sign out or delete your account to stop online backup.</li>
+    <li><b>Ask a question or complain</b>: email us (see Contact). We reply within 7 days. If you are not satisfied, you can contact your country's data protection authority.</li>
+  </ul>
+
+  <h2>Where data is stored</h2>
+  <p>Online backups and sign-in data are stored by Google Firebase. Backups are kept in Google Cloud's Mumbai, India region (asia-south1).</p>
+
+  <h2>Children</h2>
+  <p>hisab is not meant for children under 13.</p>
+
+  <h2>Changes</h2>
+  <p>If this policy changes, we will update this page and the date at the top. Big changes will also be shown in the app.</p>
+
+  <h2>Contact</h2>
+  <p>Support email coming soon. It will be here before the app is released.</p>
+
+  <footer>
+    <div><b>hisab</b><div class="small">Your khata, on your phone.</div></div>
+    <div class="small"><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="delete-account.html">Delete account</a></div>
+  </footer>
+</main>
+</body>
+</html>
